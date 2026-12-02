@@ -137,6 +137,9 @@ h1,h2,.price{font-weight:700}
 .wait{display:none;margin-top:var(--space-3);text-align:center;color:var(--color-muted)}
 
 /* qa fixes */
+.womnote{background:#fff8e6;border:1.5px solid var(--color-gold);border-radius:10px;padding:8px 12px;margin:12px 0 0;font-weight:500;color:var(--color-ink)}
+.womnote[hidden]{display:none}
+
 .row3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
 .row3 select{width:100%}
 .opt-l{font-weight:400;color:var(--color-muted)}
@@ -218,6 +221,7 @@ details.chart summary{margin-top:2px}
 
 <section class="step"><h2>ทรงและขนาด</h2>
 <div class="seg"><button type="button" data-c="ชาย" class="on">ทรงชาย</button><button type="button" data-c="หญิง">ทรงหญิง</button></div>
+<p class="womnote" id="womnote" hidden>ทรงผู้หญิง แนะนำเผื่อขนาดขึ้น 1 ไซส์</p>
 <div id="chips" class="chips"></div>
 <p class="hint" style="margin-top:12px">ตัวเลขใต้ขนาดคือรอบอก (นิ้ว) แตะซ้ำเพื่อเพิ่มจำนวน</p>
 <details class="chart"><summary>ดูตารางขนาด (รอบอกและความยาว)</summary><table class="sz"><caption>ทรงชาย (นิ้ว)</caption><thead><tr><th scope="col">ขนาด</th><th scope="col">SS</th><th scope="col">S</th><th scope="col">M</th><th scope="col">L</th><th scope="col">XL</th><th scope="col">XXL</th><th scope="col">3XL</th></tr></thead><tbody><tr><th scope="row">รอบอก</th><td>36</td><td>38</td><td>40</td><td>42</td><td>44</td><td>46</td><td>48</td></tr><tr><th scope="row">ความยาว</th><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr></tbody></table><table class="sz"><caption>ทรงหญิง (นิ้ว)</caption><thead><tr><th scope="col">ขนาด</th><th scope="col">S</th><th scope="col">M</th><th scope="col">L</th><th scope="col">XL</th><th scope="col">XXL</th></tr></thead><tbody><tr><th scope="row">รอบอก</th><td>34</td><td>36</td><td>38</td><td>40</td><td>42</td></tr><tr><th scope="row">ความยาว</th><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr></tbody></table></details>
@@ -248,7 +252,7 @@ function renderCart(){var h='';SIZES.forEach(function(k){if(!cart[k])return;var 
   el.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-m');cart[k]=cart[k]-1;if(cart[k]<1)delete cart[k];render();};});
   el.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){delete cart[b.getAttribute('data-d')];render();};});}
 function render(){renderChips();renderCart();}
-document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){cut=b.getAttribute('data-c');
+document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){cut=b.getAttribute('data-c');document.getElementById('womnote').hidden=cut!=='หญิง';
   document.querySelectorAll('.seg button').forEach(function(x){x.className=x===b?'on':'';});renderChips();};});
 function qty(){var q={};SIZES.forEach(function(k){q[k]=cart[k]||0;});return q;}
 render();
