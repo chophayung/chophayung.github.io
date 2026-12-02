@@ -314,7 +314,7 @@ window.qrUpdate=function(amt){try{
   var svg=document.querySelector('.qrsvg');svg.setAttribute('viewBox','-4 -4 '+(n+8)+' '+(n+8));
   var rc=svg.querySelector('rect');rc.setAttribute('width',n+8);rc.setAttribute('height',n+8);
   svg.querySelector('path').setAttribute('d',d);
-  document.getElementById('qramt').innerHTML=amt>0?'ยอด <b>'+amt.toLocaleString()+' บาท</b><br>สแกนแล้วยอดขึ้นในแอปให้เลย':'เลือกขนาดก่อน ยอดเงินจะขึ้นใน QR ให้อัตโนมัติ';
+  document.getElementById('qramt').innerHTML=amt>0?'ยอด <b>'+amt.toLocaleString()+' บาท</b>':'เลือกขนาดก่อน ยอดเงินจะขึ้นใน QR ให้อัตโนมัติ';
 }catch(e){}};
 if(typeof calc==='function')calc();})();
 </script>
